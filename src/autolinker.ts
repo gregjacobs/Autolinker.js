@@ -648,25 +648,10 @@ export default class Autolinker {
                     continue;
                 }
 
-                // Remove subsequent matches that overlap with the current match
-                //
-                // NOTE: This was a fundamental snippet of the Autolinker.js v3
-                // algorithm where we had multiple regular expressions searching
-                // the input string for matches. The regexes would sometimes
-                // overlap such as in the case of "google.com/#link", where we
-                // would have both a URL match and a hashtag match.
-                //
-                // However, the Autolinker.js v4 algorithm uses a state machine
-                // parser and knows that the '#link' part of 'google.com/#link'
-                // is part of the URL that precedes it, so we don't need this
-                // piece of code any more. Keeping it here commented for now in
-                // case we need to put it back at some point, but none of the
-                // test cases are currently able to trigger the need for it.
-                // const endIdx = offset + matchedTextLength;
-                // if (matches[i + 1].getOffset() < endIdx) {
-                //     matches.splice(i + 1, 1);
-                //     continue;
-                // }
+                if (matches[i + 1].getOffset() < offset + matchedTextLength) {
+                    matches.splice(i + 1, 1);
+                    continue;
+                }
             }
             i++;
         }

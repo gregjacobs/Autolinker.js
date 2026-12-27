@@ -10,6 +10,11 @@ describe(`Matching top-level domain (TLD) URLs with no scheme prefix (e.g. 'goog
         },
     });
 
+    it('should link a path containing a colon only once', () => {
+        const url = 'sub.domain.org/path/pre:after-1.2';
+        expect(autolinker.link(url)).to.equal(`<a href="http://${url}">${url}</a>`);
+    });
+
     describe('combination URL tests >', () => {
         generateUrlCombinationTests({
             autolinker,
